@@ -78,7 +78,8 @@ export function MultiSelect({ label, options, value, onChange, 'aria-label': ari
                   {o.group && o.group !== options[i - 1]?.group && <div className="sel-group" role="presentation">{o.group}</div>}
                   <div role="option" aria-selected={on} className={`sel-opt multi${i === active ? ' active' : ''}`}
                     onPointerMove={() => setActive(i)} onClick={() => toggle(o.value)}>
-                    <span className={`mchk${on ? ' on' : ''}`} aria-hidden="true">{on && <Icon name="check" size={14} />}</span>
+                    {/* Той самий чекбокс, що й у формах; клік обробляє пункт списку. */}
+                    <input type="checkbox" checked={on} readOnly tabIndex={-1} aria-hidden="true" />
                     <span>{o.label}</span>
                   </div>
                 </div>
